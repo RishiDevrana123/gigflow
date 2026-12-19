@@ -1,22 +1,91 @@
 {
-  "name": "assignment4",
+  "name": "gigflow",
   "version": "1.0.0",
-  "main": "index.ts",
-  "dependencies": {
-    "expo": "~58.1.4",
-    "expo-status-bar": "~58.0.6",
-    "react": "19.3.0",
-    "react-native": "0.88.2"
-  },
-  "devDependencies": {
-    "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
-  },
+  "private": true,
+  "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "assets": "node scripts/generate-assets.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "doctor": "expo-doctor"
   },
-  "private": true
+  "jest": {
+    "preset": "jest-expo",
+    "clearMocks": true,
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "testMatch": [
+      "**/__tests__/**/*.test.ts?(x)"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/dist/"
+    ],
+    "collectCoverageFrom": [
+      "src/core/**/*.{ts,tsx}",
+      "src/features/**/domain/**/*.ts",
+      "src/features/**/presentation/blocs/**/*.ts",
+      "src/features/**/data/**/*.ts",
+      "!src/core/config/firebase.ts",
+      "!src/core/config/env.ts",
+      "!src/core/di/**",
+      "!src/core/bloc/react.tsx",
+      "!src/core/bloc/useOwnedBloc.ts",
+      "!src/features/**/data/datasources/Firebase*.ts"
+    ]
+  },
+  "dependencies": {
+    "@expo-google-fonts/fraunces": "^0.4.3",
+    "@expo-google-fonts/plus-jakarta-sans": "0.4.2",
+    "@expo-google-fonts/space-mono": "^0.4.2",
+    "@expo/metro-runtime": "~58.0.19",
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "date-fns": "4.1.0",
+    "expo": "~58.1.4",
+    "expo-asset": "~58.0.21",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.1.1",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "firebase": "12.19.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-paper": "5.15.5",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4",
+    "react-native-worklets": "0.13.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "30.0.0",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.17",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.34.5",
+    "typescript": "~6.0.3"
+  }
 }
