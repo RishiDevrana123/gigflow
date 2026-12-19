@@ -17,11 +17,24 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_DATA_MODE": "demo"
+        "EXPO_PUBLIC_FIREBASE_API_KEY": "AIzaSyBUMmTmKb0VLe1N0MOL8T-DAVfi10yUxT0",
+        "EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN": "gigflow-rishi.firebaseapp.com",
+        "EXPO_PUBLIC_FIREBASE_PROJECT_ID": "gigflow-rishi",
+        "EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET": "gigflow-rishi.firebasestorage.app",
+        "EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "334702706692",
+        "EXPO_PUBLIC_FIREBASE_APP_ID": "1:334702706692:web:30e941939133d39d27f551"
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_FIREBASE_API_KEY": "AIzaSyBUMmTmKb0VLe1N0MOL8T-DAVfi10yUxT0",
+        "EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN": "gigflow-rishi.firebaseapp.com",
+        "EXPO_PUBLIC_FIREBASE_PROJECT_ID": "gigflow-rishi",
+        "EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET": "gigflow-rishi.firebasestorage.app",
+        "EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "334702706692",
+        "EXPO_PUBLIC_FIREBASE_APP_ID": "1:334702706692:web:30e941939133d39d27f551"
+      }
     }
   },
   "submit": {
