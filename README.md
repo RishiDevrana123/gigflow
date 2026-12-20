@@ -5,6 +5,8 @@ A polished, production-minded **React Native** task manager built for people who
 > **Assignment:** React Native Developer Intern — Whatbytes
 > **Stack:** React Native · Expo SDK 58 · TypeScript · Expo Router · Firebase · Bloc
 
+**Repository:** [github.com/RishiDevrana123/gigflow](https://github.com/RishiDevrana123/gigflow) · **Android APK:** [download preview build](#android-apk) · **Firebase project:** `gigflow-rishi` (free Spark plan)
+
 <p>
   <img src="docs/screenshots/04-tasks.png" width="240" alt="GigFlow task list" />
   <img src="docs/screenshots/12-task-detail.png" width="240" alt="Task detail screen" />
@@ -22,6 +24,21 @@ A polished, production-minded **React Native** task manager built for people who
 - **Complete task management.** Create, view, edit, delete (with confirmation), complete/uncomplete, search, filter by status / priority / due date, with active filter chips and due-date sorting.
 - **Designed for mobile, in light and dark.** A custom “ink & ember” editorial system — Fraunces display serif, Space Mono metadata, Plus Jakarta Sans UI, hairline rules, square stamps, inverted ticket cards and offset shadows — plus purpose-built cross-platform components (calendar date picker, bottom sheets, extended FAB, SVG charts), haptics, and accessibility labels.
 - **Tested and verified.** **175 Jest tests across 20 suites**, strict TypeScript, ESLint, expo-doctor 20/20, and 20 real UI screenshots captured from a 390 × 844 mobile viewport.
+
+---
+
+## Android APK
+
+<a id="android-apk"></a>
+
+The ready-to-install Android build is produced by EAS Build (`preview` profile, internal distribution, signed APK) and is wired to the live Firebase project `gigflow-rishi`:
+
+- **Download:** [gigflow-preview.apk](https://expo.dev/artifacts/eas/vwu9J5HBOqAav7tT0Ma_pV6AS4wjHtU6tmTE24wWSBk.apk) (direct EAS artifact, ~100 MB; built 19 Dec 2026)
+- **EAS build page:** [Android preview build `e2338493`](https://expo.dev/accounts/rishidevrana/projects/gigflow/builds/e2338493-af29-4049-a4bc-a080fac05263) (source commit `849a630`)
+- **Backend:** Firebase Authentication + Cloud Firestore (create an account on the **Sign up** screen; no demo account is needed)
+- **Install:** transfer the APK to an Android phone and allow installation from unknown sources, or connect a device with USB debugging and run `adb install gigflow-preview.apk`
+
+> Prefer a local run without downloading? `npm install && npm start` boots in zero-config **demo mode** with `demo@gigflow.app` / `Demo@1234`.
 
 ---
 
@@ -132,7 +149,9 @@ GigFlow picks its backend at startup from `src/core/config/env.ts`:
 | Sign-in shortcut | "Use demo account" button | Hidden |
 | Reset demo data | Shown in Profile | Hidden |
 
-### Demo credentials
+**In this submission**, the signed Android APK and `preview` / `production` EAS profiles run in **Firebase mode** against the live `gigflow-rishi` project, while running the source locally without a `.env` file runs in **demo mode**.
+
+### Demo credentials (demo mode only)
 
 ```
 Email:    demo@gigflow.app
@@ -140,7 +159,7 @@ Password: Demo@1234
 Name:     Alex Morgan
 ```
 
-You can also create a brand-new account from **Sign up** — new accounts receive the same starter tasks.
+You can also create a brand-new account from **Sign up** — new accounts receive the same starter tasks in both modes.
 
 ---
 
@@ -281,7 +300,7 @@ npm run ios
 npm run web
 ```
 
-The app starts in **demo mode** because no Firebase keys are configured. On the sign-in screen, tap **Use demo account** or sign in with `demo@gigflow.app` / `Demo@1234`.
+In a fresh clone the app starts in **demo mode** because no Firebase keys are configured. On the sign-in screen, tap **Use demo account** or sign in with `demo@gigflow.app` / `Demo@1234`. If a `.env` file with Firebase keys is present, the same commands run against Firebase instead (see below).
 
 ### Environment variables
 
@@ -292,7 +311,7 @@ Copy `.env.example` to `.env` and fill in the Firebase values to switch to Fireb
 | `EXPO_PUBLIC_FIREBASE_API_KEY` | Firebase Web API key |
 | `EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN` | `<project>.firebaseapp.com` |
 | `EXPO_PUBLIC_FIREBASE_PROJECT_ID` | Firebase project id |
-| `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET` | `<project>.appspot.com` (optional for this app) |
+| `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET` | `<project>.firebasestorage.app` or `<project>.appspot.com` (optional for this app) |
 | `EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Sender id (optional for this app) |
 | `EXPO_PUBLIC_FIREBASE_APP_ID` | Web app id (`1:…:web:…`) |
 | `EXPO_PUBLIC_DATA_MODE` | Set to `demo` to force demo mode even when keys exist |
@@ -319,6 +338,23 @@ Restart the dev server after changing `.env` so Expo inlines the new values.
 ---
 
 ## Firebase setup
+
+### Live project used by this submission
+
+The preview APK and the `preview` / `production` build profiles are pre-wired to a free **Spark plan** Firebase project:
+
+| Setting | Value |
+| --- | --- |
+| Project ID | `gigflow-rishi` (project number `334702706692`) |
+| Console | [console.firebase.google.com/project/gigflow-rishi/overview](https://console.firebase.google.com/project/gigflow-rishi/overview) |
+| Authentication | Email/Password provider enabled |
+| Cloud Firestore | Native mode, `asia-south1` (Mumbai), free tier (`freeTier: true`) |
+| Security rules | `firestore.rules` compiled and deployed to `cloud.firestore` |
+| Client config | Public web app config in `eas.json` (`preview` + `production` `env`) and local `.env` |
+
+Firebase web config values (`apiKey`, `appId`, `projectId`, …) are **public client identifiers**, not secrets — access is enforced by `firestore.rules` and Firebase Authentication. No service-account keys or admin credentials are stored in the repo, and no billing account is attached.
+
+### Set up your own project (optional)
 
 1. Create a project at [console.firebase.google.com](https://console.firebase.google.com).
 2. **Authentication → Sign-in method → Email/Password → Enable.**
@@ -373,6 +409,7 @@ What the suite covers:
 Additional verification performed for this submission:
 
 - `npx expo export --platform web` production bundle succeeds.
+- Live Firebase QA against `gigflow-rishi`: signed up a brand-new email/password account, created a task in Firestore, completed it, reloaded (auth + task persisted), signed in again from a fresh browser context (task loaded from Firestore), then deleted the QA account and its task. Zero console errors.
 - Manual QA of sign-in errors, forgot password, demo one-tap entry, create/edit/delete, complete with undo, filter sheet, date picker navigation, not-found task route, reset demo data, sign out, and protected-route redirects.
 - 20 screenshots captured from a mobile viewport with **zero console errors** (including the completion → Undo snackbar flow).
 
@@ -385,14 +422,14 @@ Additional verification performed for this submission:
 | Profile | Distribution | Backend | Use |
 | --- | --- | --- | --- |
 | `development` | Internal dev client | `EXPO_PUBLIC_DATA_MODE=demo` | Local development build |
-| `preview` | Internal, Android APK | `EXPO_PUBLIC_DATA_MODE=demo` | Shareable install for reviewers |
-| `production` | Store builds | Firebase env from EAS secrets/env | Release |
+| `preview` | Internal, Android APK | Firebase (`gigflow-rishi`) | Shareable install for reviewers |
+| `production` | Store builds | Firebase (`gigflow-rishi`), auto-incrementing version code | Release |
 
 ```bash
 npx eas-cli@latest build --profile preview --platform android
 ```
 
-Native folders (`ios/`, `android/`) are generated by Expo Continuous Native Generation and intentionally not committed — configuration lives in `app.json`.
+Native folders (`ios/`, `android/`) are generated by Expo Continuous Native Generation and intentionally not committed — configuration lives in `app.json`. The Firebase keys for the preview and production profiles are supplied through the `env` block in `eas.json`, so the same commands work from a fresh clone.
 
 ---
 
